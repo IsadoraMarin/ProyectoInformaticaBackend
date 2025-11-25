@@ -1,2 +1,2 @@
-# ProyectoInformaticaBackend
+# Proyecto Informatica Backend
 Backend
