@@ -56,7 +56,6 @@ public class InventarioController {
             inv.setId(id);
             inv.setNombre_inv(inv.getNombre_inv());
             inv.setProductos(inv.getProductos());
-            inv.setSucursal(inv.getSucursal());
             
             inventarioService.save(inv);
             return ResponseEntity.ok(inventario);
