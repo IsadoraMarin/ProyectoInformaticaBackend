@@ -1,12 +1,15 @@
 package com.pasteleriamilsabores.security;
 
 import java.security.Key;
+import java.util.Collection;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
@@ -30,6 +33,10 @@ public class JwtUtil {
 
     private Key getSigningKey() {
         byte[] keyBytes = Decoders.BASE64.decode(secret);
+        // Ensure key length is sufficient for HS256 (at least 256 bits / 32 bytes)
+        if (keyBytes.length < 32) {
+            throw new IllegalStateException("JWT secret is too short - must be at least 256 bits (base64-encoded)");
+        }
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
@@ -56,7 +63,12 @@ public class JwtUtil {
 
     public String generateToken(UserDetails userDetails) {
         Map<String, Object> claims = new HashMap<>();
-        claims.put("roles", userDetails.getAuthorities());
+        // Store roles as a comma-separated string to avoid serializing GrantedAuthority objects
+        Collection<? extends GrantedAuthority> authorities = userDetails.getAuthorities();
+        String rolesCsv = authorities.stream()
+                .map(GrantedAuthority::getAuthority)
+                .collect(Collectors.joining(","));
+        claims.put("roles", rolesCsv);
         return createToken(claims, userDetails.getUsername(), jwtExpirationMs);
     }
 

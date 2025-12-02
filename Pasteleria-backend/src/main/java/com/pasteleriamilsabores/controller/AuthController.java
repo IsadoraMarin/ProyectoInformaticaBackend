@@ -17,8 +17,11 @@ import com.pasteleriamilsabores.model.Usuario;
 import com.pasteleriamilsabores.security.JwtUtil;
 import com.pasteleriamilsabores.service.UsuarioService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
-@tag(name = "Auth Controller", description = "Endpoints para el registro, login y tokens")
+@Tag(name = "Auth Controller", description = "Endpoints para el registro, login y tokens")
 @RequestMapping("/api/v1/auth")
 public class AuthController {
 
@@ -31,6 +34,7 @@ public class AuthController {
     @Autowired
     private JwtUtil jwtUtil;
 
+    @Operation(summary = "Registrar nuevo usuario")
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody Map<String, String> body) {
         String username = body.get("username");
@@ -42,6 +46,9 @@ public class AuthController {
         return ResponseEntity.ok(Map.of("id", saved.getId(), "username", saved.getUsername()));
     }
 
+
+
+    @Operation(summary = "Login de usuario")
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Map<String, String> body) {
         String username = body.get("username");
@@ -57,6 +64,8 @@ public class AuthController {
         return ResponseEntity.ok(Map.of("accessToken", accessToken, "refreshToken", refreshToken));
     }
 
+
+    @Operation(summary = "Refrescar token de acceso")
     @PostMapping("/refresh")
     public ResponseEntity<?> refresh(@RequestBody Map<String, String> body) {
         String refreshToken = body.get("refreshToken");
