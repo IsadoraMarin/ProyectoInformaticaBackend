@@ -17,6 +17,10 @@ import org.springframework.web.bind.annotation.RestController;
 import com.pasteleriamilsabores.model.Cliente;
 import com.pasteleriamilsabores.service.ClienteService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(name = "Cliente controller", description = "Endpoints para la gestión de clientes")
 @RestController
 @RequestMapping("/api/v1/clientes")
 public class ClienteController {
@@ -24,6 +28,7 @@ public class ClienteController {
     @Autowired
     private ClienteService clienteService;
 
+    @Operation(summary = "Listar todos los clientes")
     @GetMapping
     public ResponseEntity<List<Cliente>> listar() {
         List<Cliente> clientes  = clienteService.findAll();
@@ -33,11 +38,14 @@ public class ClienteController {
         return ResponseEntity.ok(clientes);
     }
 
+    @Operation(summary = "Guardar nuevo cliente")
     @PostMapping
     public ResponseEntity<Cliente> guardar(@RequestBody Cliente cliente) {
         Cliente clienteNuevo = clienteService.save(cliente);
         return ResponseEntity.status(HttpStatus.CREATED).body(clienteNuevo);
     }
+
+    @Operation(summary = "Buscar cliente por ID")
 
     @GetMapping("/{id}")
     public ResponseEntity<Cliente> buscar(@PathVariable Long id) {
@@ -49,6 +57,8 @@ public class ClienteController {
         }
     }
 
+
+    @Operation(summary = "Actualizar cliente por ID")
     @PutMapping("/{id}")
     public ResponseEntity<Cliente> actualizar(@PathVariable Long id, @RequestBody Cliente cliente) {
         try {
@@ -64,6 +74,8 @@ public class ClienteController {
             return  ResponseEntity.notFound().build();
         }
     }
+
+    @Operation(summary = "Eliminar cliente por ID")
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> eliminar(@PathVariable Long id) {

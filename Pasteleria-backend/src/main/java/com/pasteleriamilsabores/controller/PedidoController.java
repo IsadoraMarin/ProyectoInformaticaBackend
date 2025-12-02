@@ -17,6 +17,10 @@ import org.springframework.web.bind.annotation.RestController;
 import com.pasteleriamilsabores.model.Pedido;
 import com.pasteleriamilsabores.service.PedidoService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(name = "Pedido controller", description = "Endpoints para los pedidos")
 @RestController
 @RequestMapping("/api/v1/pedidos")
 public class PedidoController {
@@ -24,6 +28,7 @@ public class PedidoController {
     @Autowired
     private PedidoService pedidoService;
 
+    @Operation(summary = "Listar todos los pedidos")
     @GetMapping
     public ResponseEntity<List<Pedido>> listar() {
         List<Pedido> pedidos  = pedidoService.findAll();
@@ -33,12 +38,14 @@ public class PedidoController {
         return ResponseEntity.ok(pedidos);
     }
 
+    @Operation(summary = "Guardar nuevo pedido")
     @PostMapping
     public ResponseEntity<Pedido> guardar(@RequestBody Pedido pedido) {
         Pedido pedidoNuevo = pedidoService.save(pedido);
         return ResponseEntity.status(HttpStatus.CREATED).body(pedidoNuevo);
     }
 
+    @Operation(summary = "Buscar pedido ID")
     @GetMapping("/{id}")
     public ResponseEntity<Pedido> buscar(@PathVariable Long id) {
         try {
@@ -49,6 +56,7 @@ public class PedidoController {
         }
     }
 
+    @Operation(summary = "Buscar pedidos por rango de fechas")
     @GetMapping("/fechadir/{fechaIni}/{fechaFin}")
     public ResponseEntity<List<Pedido>> findByFechas(@PathVariable String fechaIni, @PathVariable String fechaFin) {
         List<Pedido> pedidos = pedidoService.findbyFechas(fechaIni, fechaFin);
@@ -58,6 +66,7 @@ public class PedidoController {
         return ResponseEntity.ok(pedidos);
     }
 
+    @Operation(summary = "Actualizar pedido por ID")
     @PutMapping("/{id}")
     public ResponseEntity<Pedido> actualizar(@PathVariable Long id, @RequestBody Pedido pedido) {
         try {
@@ -74,6 +83,7 @@ public class PedidoController {
         }
     }
 
+    @Operation(summary = "Eliminar pedido por ID")
     @DeleteMapping("/{id}")
     public ResponseEntity<?> eliminar(@PathVariable Long id) {
         try {

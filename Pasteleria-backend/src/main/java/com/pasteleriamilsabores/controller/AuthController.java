@@ -18,6 +18,7 @@ import com.pasteleriamilsabores.security.JwtUtil;
 import com.pasteleriamilsabores.service.UsuarioService;
 
 @RestController
+@tag(name = "Auth Controller", description = "Endpoints para el registro, login y tokens")
 @RequestMapping("/api/v1/auth")
 public class AuthController {
 

@@ -17,6 +17,10 @@ import org.springframework.web.bind.annotation.RestController;
 import com.pasteleriamilsabores.model.TipoProducto;
 import com.pasteleriamilsabores.service.TipoProductoService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(name = "TipoProducto controller", description = "Endpoints para tipos de productos")
 @RestController
 @RequestMapping("/api/v1/tipoproductos")
 public class TipoProductoController {
@@ -24,6 +28,7 @@ public class TipoProductoController {
     @Autowired
     private TipoProductoService tipoProductoService;
 
+    @Operation(summary = "Listar todos los tipos de productos")
     @GetMapping
     public ResponseEntity<List<TipoProducto>> listar() {
         List<TipoProducto> tipoProductos  = tipoProductoService.findAll();
@@ -33,12 +38,14 @@ public class TipoProductoController {
         return ResponseEntity.ok(tipoProductos);
     }
 
+    @Operation(summary = "Guardar nuevo tipo de producto")
     @PostMapping
     public ResponseEntity<TipoProducto> guardar(@RequestBody TipoProducto tipoProducto) {
         TipoProducto tipoProductoNuevo = tipoProductoService.save(tipoProducto);
         return ResponseEntity.status(HttpStatus.CREATED).body(tipoProductoNuevo);
     }
 
+    @Operation(summary = "Buscar tipo de producto por ID")
     @GetMapping("/{id}")
     public ResponseEntity<TipoProducto> buscar(@PathVariable Long id) {
         try {
@@ -49,6 +56,7 @@ public class TipoProductoController {
         }
     }
 
+    @Operation(summary = "Actualizar tipo de producto por ID")
     @PutMapping("/{id}")
     public ResponseEntity<TipoProducto> actualizar(@PathVariable Long id, @RequestBody TipoProducto tipoProducto) {
         try {
@@ -63,6 +71,7 @@ public class TipoProductoController {
         }
     }
 
+    @Operation(summary = "Eliminar tipo de producto por ID")
     @DeleteMapping("/{id}")
     public ResponseEntity<?> eliminar(@PathVariable Long id) {
         try {

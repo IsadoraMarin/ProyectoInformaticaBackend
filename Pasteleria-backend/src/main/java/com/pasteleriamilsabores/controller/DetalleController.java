@@ -16,6 +16,10 @@ import org.springframework.web.bind.annotation.RestController;
 import com.pasteleriamilsabores.model.Detalle;
 import com.pasteleriamilsabores.service.DetalleService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(name = "Detalle controller", description = "Endpoints para la gestión de detalles")
 @RestController
 @RequestMapping("/api/v1/detalles")
 public class DetalleController {
@@ -23,6 +27,7 @@ public class DetalleController {
     @Autowired
     private DetalleService detalleService;
 
+    @Operation(summary = "Listar todos los detalles")
     @GetMapping
     public ResponseEntity<List<Detalle>> listar() {
         List<Detalle> detalles  = detalleService.findAll();
@@ -32,12 +37,14 @@ public class DetalleController {
         return ResponseEntity.ok(detalles);
     }
 
+    @Operation(summary = "Guardar nuevo detalle")
     @PostMapping
     public ResponseEntity<Detalle> guardar(@RequestBody Detalle detalle) {
         Detalle detalleNuevo = detalleService.save(detalle);
         return ResponseEntity.status(HttpStatus.CREATED).body(detalleNuevo);
     }
 
+    @Operation(summary = "Buscar detalle por ID")
     @GetMapping("/{id}")
     public ResponseEntity<Detalle> buscar(@PathVariable Long id) {
         try {
@@ -48,6 +55,7 @@ public class DetalleController {
         }
     }
 
+    @Operation(summary = "Eliminar detalle por ID")
     @DeleteMapping("/{id}")
     public ResponseEntity<?> eliminar(@PathVariable Long id) {
         try {

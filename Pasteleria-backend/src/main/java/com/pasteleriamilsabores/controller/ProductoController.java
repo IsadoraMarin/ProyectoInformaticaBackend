@@ -17,6 +17,10 @@ import org.springframework.web.bind.annotation.RestController;
 import com.pasteleriamilsabores.model.Producto;
 import com.pasteleriamilsabores.service.ProductoService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(name = "Producto controller", description = "Endpoints para los productos")
 @RestController
 @RequestMapping("/api/v1/productos")
 public class ProductoController {
@@ -24,6 +28,7 @@ public class ProductoController {
     @Autowired
     private ProductoService productoService;
 
+    @Operation(summary = "Listar todos los productos")
     @GetMapping
     public ResponseEntity<List<Producto>> listar() {
         List<Producto> productos  = productoService.findAll();
@@ -33,12 +38,14 @@ public class ProductoController {
         return ResponseEntity.ok(productos);
     }
 
+    @Operation(summary = "Guardar nuevo producto")
     @PostMapping
     public ResponseEntity<Producto> guardar(@RequestBody Producto producto) {
         Producto productoNuevo = productoService.save(producto);
         return ResponseEntity.status(HttpStatus.CREATED).body(productoNuevo);
     }
 
+    @Operation(summary = "Buscar producto por ID")
     @GetMapping("/{id}")
     public ResponseEntity<Producto> buscar(@PathVariable Long id) {
         try {
@@ -49,6 +56,7 @@ public class ProductoController {
         }
     }
 
+    @Operation(summary = "Actualizar producto por ID")
     @PutMapping("/{id}")
     public ResponseEntity<Producto> actualizar(@PathVariable Long id, @RequestBody Producto producto) {
         try {
@@ -64,6 +72,7 @@ public class ProductoController {
         }
     }
 
+    @Operation(summary = "Eliminar producto por ID")
     @DeleteMapping("/{id}")
     public ResponseEntity<?> eliminar(@PathVariable Long id) {
         try {

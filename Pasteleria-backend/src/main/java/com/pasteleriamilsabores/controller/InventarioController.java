@@ -17,6 +17,10 @@ import org.springframework.web.bind.annotation.RestController;
 import com.pasteleriamilsabores.model.Inventario;
 import com.pasteleriamilsabores.service.InventarioService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(name = "Inventario controller", description = "Endpoints para la gestión de inventarios")
 @RestController
 @RequestMapping("/api/v1/inventarios")
 public class InventarioController {
@@ -24,6 +28,7 @@ public class InventarioController {
     @Autowired
     private InventarioService inventarioService;
 
+    @Operation(summary = "Listar todos los inventarios")
     @GetMapping
     public ResponseEntity<List<Inventario>> listar() {
         List<Inventario> inventarios  = inventarioService.findAll();
@@ -33,12 +38,14 @@ public class InventarioController {
         return ResponseEntity.ok(inventarios);
     }
 
+    @Operation(summary = "Guardar nuevo inventario")
     @PostMapping
     public ResponseEntity<Inventario> guardar(@RequestBody Inventario inventario) {
         Inventario inventarioNuevo = inventarioService.save(inventario);
         return ResponseEntity.status(HttpStatus.CREATED).body(inventarioNuevo);
     }
 
+    @Operation(summary = "Buscar inventario por ID")
     @GetMapping("/{id}")
     public ResponseEntity<Inventario> buscar(@PathVariable Long id) {
         try {
@@ -49,6 +56,7 @@ public class InventarioController {
         }
     }
 
+    @Operation(summary = "Actualizar inventario por ID")
     @PutMapping("/{id}")
     public ResponseEntity<Inventario> actualizar(@PathVariable Long id, @RequestBody Inventario inventario) {
         try {
@@ -64,6 +72,7 @@ public class InventarioController {
         }
     }
 
+    @Operation(summary = "Eliminar inventario por ID")
     @DeleteMapping("/{id}")
     public ResponseEntity<?> eliminar(@PathVariable Long id) {
         try {
